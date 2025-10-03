@@ -1,0 +1,66 @@
+import { Link } from "react-router-dom";
+
+const Badge = ({ condition, color, text }) =>
+  condition && <span className={`${color} text-white text-xs font-semibold px-2 py-1 rounded-full`}>{text}</span>;
+
+const HeartIcon = ({ isWished }) => (
+  <svg className="w-5 h-5" fill={isWished ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+  </svg>
+);
+
+const Star = ({ filled }) => (
+  <svg className={`w-4 h-4 ${filled ? "text-yellow-400" : "text-gray-200"}`} fill="currentColor" viewBox="0 0 20 20">
+    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+  </svg>
+);
+
+const ProductCard = ({ product, hovered, setHovered, isWished, isInCart, toggleWishlist, toggleCart }) => {
+  const { id, image, name, discount, isNew, stockStatus, price, oldPrice, rating, reviews } = product;
+  const isHovered = hovered === id;
+  const inStock = stockStatus === "In Stock";
+
+  return (
+    <div className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden border border-gray-100 hover:border-gray-200">
+      <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-64 overflow-hidden cursor-pointer" onMouseEnter={() => setHovered(id)} onMouseLeave={() => setHovered(null)}>
+        <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
+          <Badge condition={discount} color="bg-red-500" text={discount} />
+          <Badge condition={isNew} color="bg-emerald-500" text="NEW" />
+        </div>
+
+        <button onClick={(e) => toggleWishlist(id, e)} className={`absolute top-3 right-3 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 shadow-md hover:scale-110 ${isWished ? "bg-red-500 text-white" : "bg-white hover:bg-red-50 text-gray-600 hover:text-red-500"}`}>
+          <HeartIcon isWished={isWished} />
+        </button>
+
+        <Link to={`/product/${id}`} className="flex items-center justify-center h-full">
+          <img className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-500" src={image} alt={name} />
+        </Link>
+
+        <button onClick={(e) => toggleCart(id, e)} className={`absolute bottom-0 left-0 right-0 font-medium py-3 transition-all duration-500 ease-out ${isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"} ${isInCart ? "bg-red-600 hover:bg-red-700" : "bg-blue-600 hover:bg-blue-700"} text-white`}>
+          {isInCart ? "Remove from Cart" : "Add to Cart"}
+        </button>
+      </div>
+
+      <div className="p-5">
+        <div className="flex items-start justify-between mb-2">
+          <h3 className="font-semibold text-gray-900 text-sm leading-tight line-clamp-2 flex-1">{name}</h3>
+          <span className={`text-xs font-medium ml-2 ${inStock ? "text-emerald-600" : "text-amber-600"}`}>{stockStatus}</span>
+        </div>
+
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-lg font-bold text-blue-600">{price}</span>
+          {oldPrice && <span className="text-sm text-gray-500 line-through">{oldPrice}</span>}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="flex items-center">
+            {[...Array(5)].map((_, i) => <Star key={i} filled={i < rating} />)}
+          </div>
+          <span className="text-sm text-gray-500 font-medium">({reviews})</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProductCard;

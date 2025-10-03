@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: white;
+  border-radius: 5px;
+}
+
+
+::-webkit-scrollbar-thumb {
+  background: #155dfc;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #155dfc;
+}
+
+/* Utilities */
+.inter {
+  font-family: "Inter", sans-serif;
+}
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+button {
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1460px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 10px;
+  }
+  body {
+    font-size: 14px;
+  }
+}
+@media (max-width: 768px) {
+  body {
+    font-size: 12px;
+  }
+}
+
+/* RTL font */
+@font-face {
+  font-family: "Expo";
+  src: url("../public/Expo Arabic/ExpoArabic-Book.ttf");
+}
+
+html[dir="rtl"] body {
+  font-family: "Expo", serif;
+}
